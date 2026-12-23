@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="620" fill="#0f172a"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="25" font-weight="700">Shared-prefix prompt cache — measured 1.0.0 A/B (1,027-token prompt)</text>
+  <text x="44" y="76" fill="#94a3b8" font-size="14">RTX 5050 8GB · Qwen2.5 7B Q4_K_M · llama.cpp CUDA v13 · long_context (c=4096) · cache off vs on · same serialized KV prefix · background desktop load present</text>
+  <!-- legend -->
+  <rect x="760" y="100" width="16" height="16" fill="#64748b"/><text x="784" y="114" fill="#cbd5e1" font-size="14">cache off</text>
+  <rect x="880" y="100" width="16" height="16" fill="#38bdf8"/><text x="904" y="114" fill="#cbd5e1" font-size="14">cache on</text>
+  <!-- panel 1 prompt_ms -->
+  <text x="70" y="158" fill="#e2e8f0" font-size="17" font-weight="700">Prompt processing (prompt_ms)</text>
+  <text x="70" y="182" fill="#94a3b8" font-size="13">lower is better · 548.0 ms → 30.6 ms (−94.4%)</text>
+  <rect x="70" y="205" width="400" height="36" fill="#64748b"/><text x="482" y="230" fill="#e2e8f0" font-size="15">548.0 ms</text>
+  <rect x="70" y="255" width="22" height="36" fill="#38bdf8"/><text x="104" y="280" fill="#e2e8f0" font-size="15">30.6 ms</text>
+  <!-- panel 2 TTFT -->
+  <text x="70" y="346" fill="#e2e8f0" font-size="17" font-weight="700">Time to first token (TTFT)</text>
+  <text x="70" y="370" fill="#94a3b8" font-size="13">lower is better · 0.801 s → 0.268 s (−66.5%)</text>
+  <rect x="70" y="393" width="400" height="36" fill="#64748b"/><text x="482" y="418" fill="#e2e8f0" font-size="15">0.801 s</text>
+  <rect x="70" y="443" width="134" height="36" fill="#38bdf8"/><text x="216" y="468" fill="#e2e8f0" font-size="15">0.268 s</text>
+  <!-- panel 3 wall -->
+  <text x="70" y="528" fill="#e2e8f0" font-size="17" font-weight="700">End-to-end wall time</text>
+  <text x="70" y="552" fill="#94a3b8" font-size="13">3.484 s → 2.983 s (−14.4%) · decode 47.12 vs 46.77 tok/s (unchanged)</text>
+  <rect x="70" y="564" width="340" height="24" fill="#64748b"/><text x="420" y="582" fill="#e2e8f0" font-size="13">3.484 s</text>
+  <rect x="70" y="593" width="291" height="18" fill="#38bdf8"/><text x="370" y="607" fill="#e2e8f0" font-size="13">2.983 s</text>
+  <!-- notes -->
+  <rect x="650" y="150" width="390" height="390" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="674" y="182" fill="#7dd3fc" font-size="16" font-weight="700">What this means</text>
+  <text x="674" y="212" fill="#e2e8f0" font-size="14">✔ Shared prefix reused: cache_n = 1,009 tokens</text>
+  <text x="674" y="238" fill="#e2e8f0" font-size="14">✔ TTFT cut ~2/3 on this repeated-prefix workload</text>
+  <text x="674" y="264" fill="#e2e8f0" font-size="14">✔ Decode speed unchanged — no kernel trick</text>
+  <text x="674" y="302" fill="#fca5a5" font-size="14">✘ No benefit for unique prompts / no shared prefix</text>
+  <text x="674" y="328" fill="#fca5a5" font-size="14">✘ Not a universal or 20% speedup claim</text>
+  <text x="674" y="354" fill="#fca5a5" font-size="14">✘ This is llama.cpp prompt caching, enabled/observed</text>
+  <text x="674" y="380" fill="#fca5a5" font-size="14">   by the Runtime — not a custom CUDA kernel</text>
+  <text x="674" y="424" fill="#cbd5e1" font-size="13">V1 real-world (cache off, Qwen, long_context):</text>
+  <text x="674" y="448" fill="#cbd5e1" font-size="13">818 → 1,757 → 3,144 tokens; TTFT 0.49 → 0.88 → 1.51 s;</text>
+  <text x="674" y="470" fill="#cbd5e1" font-size="13">decode 57.4 → 55.8 → 54.4 tok/s. Different test, not additive.</text>
+  <text x="674" y="506" fill="#94a3b8" font-size="12">Source: 1.0.0 benchmark (14 configs,</text>
+  <text x="674" y="524" fill="#94a3b8" font-size="12">96 requests, 0 errors) and the 1.0.0 test results</text>
+  <text x="674" y="542" fill="#94a3b8" font-size="12">long_context_results.json. Values vary with load/conditions.</text>
+  <text x="44" y="606" fill="#64748b" font-size="11">Chart built from real measurements for ELA-V1-PUBLISH-AND-V1.1-001. Do not cite without hardware/model/conditions.</text>
+</svg>

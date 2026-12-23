@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="760" fill="#0f172a"/>
+  <text x="48" y="54" fill="#f8fafc" font-size="28" font-weight="700">Easy LLM Accelerator 1.0.0 — Runtime Architecture</text>
+  <text x="48" y="84" fill="#94a3b8" font-size="15">Windows Local AI Inference Runtime &amp; Optimization Platform · verified RTX 5050 8GB · Qwen2.5 / Llama 3.1 · loopback only</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker></defs>
+  <!-- clients -->
+  <rect x="48" y="120" width="1104" height="88" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="72" y="152" fill="#7dd3fc" font-size="15" font-weight="700">CLIENTS (localhost)</text>
+  <text x="72" y="181" fill="#e2e8f0" font-size="16">Web console /ui  ·  OpenAI-compatible apps (httpx / SDK)  ·  ela CLI  ·  Swagger /docs  ·  curl / PowerShell</text>
+  <line x1="600" y1="208" x2="600" y2="248" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+  <text x="624" y="235" fill="#94a3b8" font-size="14">HTTP 127.0.0.1:8765 · X-Request-Id · X-ELA-Strategy · optional Bearer</text>
+  <!-- FastAPI -->
+  <rect x="48" y="252" width="1104" height="104" rx="12" fill="#172554" stroke="#60a5fa"/>
+  <text x="72" y="283" fill="#93c5fd" font-size="15" font-weight="700">FASTAPI CONTROL PLANE — ela/api.py</text>
+  <text x="72" y="311" fill="#e2e8f0" font-size="15">/health · /v1/models · /v1/chat/completions · /v1/completions · /v1/requests[/id][/cancel] · /admin/load|unload|shutdown|diagnostics</text>
+  <text x="72" y="336" fill="#cbd5e1" font-size="14">/ui single-file console · /v1/system · /metrics · Swagger · auth/validation · SSE · parameter allow-list</text>
+  <line x1="600" y1="356" x2="600" y2="396" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+  <!-- Runtime -->
+  <rect x="48" y="400" width="520" height="196" rx="12" fill="#1e293b" stroke="#a78bfa"/>
+  <text x="72" y="431" fill="#c4b5fd" font-size="15" font-weight="700">RUNTIME — ela/runtime.py</text>
+  <text x="72" y="459" fill="#e2e8f0" font-size="14">• serial scheduler + bounded FIFO queue (max 8 / 120s)</text>
+  <text x="72" y="483" fill="#e2e8f0" font-size="14">• admission: strategy/profile, free VRAM, safety margin</text>
+  <text x="72" y="507" fill="#e2e8f0" font-size="14">• model lifecycle: load / switch / unload / idle / crash reload</text>
+  <text x="72" y="531" fill="#e2e8f0" font-size="14">• request records · JSONL · redacted diagnostics · SSE</text>
+  <text x="72" y="555" fill="#94a3b8" font-size="13">• X-Request-Id / cancel · actual offload parsed from backend logs</text>
+  <text x="72" y="579" fill="#94a3b8" font-size="13">• known 1.0 issue: terminal scheduler_state=active (planned V1.1)</text>
+  <!-- right side resources/strategy -->
+  <rect x="600" y="400" width="552" height="88" rx="12" fill="#1e293b" stroke="#34d399"/>
+  <text x="624" y="430" fill="#6ee7b7" font-size="15" font-weight="700">RESOURCE &amp; STRATEGY — resources.py · models.py · optimizer.py</text>
+  <text x="624" y="458" fill="#e2e8f0" font-size="14">NVML GPU used/free/temp/power · Win32 RAM/CPU · GGUF metadata · estimates</text>
+  <text x="624" y="479" fill="#94a3b8" font-size="13">auto → full_gpu / low_vram; explicit long_context(c=4096) / q8 / hybrid / max_perf / cpu_only</text>
+  <rect x="600" y="508" width="552" height="88" rx="12" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="624" y="538" fill="#fcd34d" font-size="15" font-weight="700">BACKEND ADAPTER — ela/backend/llama_cpp.py · winjob.py</text>
+  <text x="624" y="566" fill="#e2e8f0" font-size="14">spawns &amp; supervises llama-server.exe (CUDA) · Windows Job Object KILL_ON_JOB_CLOSE</text>
+  <text x="624" y="587" fill="#94a3b8" font-size="13">health · log parsing · cancel · internal random loopback port · never uses Ollama API/UI</text>
+  <line x1="600" y1="552" x2="568" y2="552" stroke="#f59e0b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="600" y1="444" x2="568" y2="444" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="876" y1="596" x2="876" y2="630" stroke="#f59e0b" stroke-width="3" marker-end="url(#a)"/>
+  <!-- sidecar -->
+  <rect x="600" y="634" width="552" height="76" rx="12" fill="#292524" stroke="#f97316"/>
+  <text x="624" y="664" fill="#fdba74" font-size="15" font-weight="700">llama.cpp CUDA SIDECAR — llama-server.exe (external, not bundled)</text>
+  <text x="624" y="690" fill="#e2e8f0" font-size="14">GGUF model (user-owned) · CUDA v13 · 29/29 (Qwen) / 33/33 (Llama) layers · prefix cache, KV cache, kernels from llama.cpp</text>
+  <!-- files -->
+  <rect x="48" y="620" width="520" height="90" rx="12" fill="#1e293b" stroke="#64748b"/>
+  <text x="72" y="648" fill="#cbd5e1" font-size="14" font-weight="700">LOCAL ASSETS</text>
+  <text x="72" y="672" fill="#94a3b8" font-size="13">config/runtime.json + backups · logs/{ela,requests,runtime_events}.jsonl · logs/backend/ · runtime_data/</text>
+  <text x="72" y="694" fill="#94a3b8" font-size="13">user GGUF models (never downloaded/copied/deleted by Runtime/installer)</text>
+  <text x="48" y="740" fill="#64748b" font-size="12">Architecture diagram generated for V1 release preparation (2026-12-23). No custom CUDA kernel; no external telemetry. Screenshots: screenshots/console_overview.png, real_chat.png</text>
+</svg>

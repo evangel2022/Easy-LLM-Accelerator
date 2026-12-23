@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="580" fill="#0f172a"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="25" font-weight="700">Real GPU memory &amp; offload — final 1.0.0 install-chain verification</text>
+  <text x="44" y="76" fill="#94a3b8" font-size="14">Frozen ZIP 3e31896a…1268 · RTX 5050 8GB (8,151 MiB) · Qwen2.5 7B Q4_K_M · full_gpu c=4096 · nvidia-smi device-level (includes desktop/apps)</text>
+  <!-- before -->
+  <text x="70" y="140" fill="#e2e8f0" font-size="18" font-weight="700">Before chat (Runtime idle, model unloaded)</text>
+  <rect x="70" y="158" width="900" height="40" rx="6" fill="#334155"/>
+  <rect x="70" y="158" width="270" height="40" rx="6" fill="#64748b"/>
+  <text x="84" y="184" fill="#f8fafc" font-size="14">used 2,432 MiB (desktop/other apps)</text>
+  <text x="640" y="184" fill="#cbd5e1" font-size="14">free 5,479 MiB</text>
+  <!-- after -->
+  <text x="70" y="252" fill="#e2e8f0" font-size="18" font-weight="700">After real Qwen chat (model loaded, 29/29 layers GPU)</text>
+  <rect x="70" y="270" width="900" height="40" rx="6" fill="#334155"/>
+  <rect x="70" y="270" width="778" height="40" rx="6" fill="#38bdf8"/>
+  <text x="84" y="296" fill="#0f172a" font-size="14" font-weight="700">used 7,051 MiB (device total) — free 860 MiB</text>
+  <text x="866" y="296" fill="#cbd5e1" font-size="14">free 860</text>
+  <!-- backend attribution -->
+  <rect x="70" y="342" width="460" height="184" rx="12" fill="#1e293b" stroke="#34d399"/>
+  <text x="92" y="372" fill="#6ee7b7" font-size="16" font-weight="700">Backend-reported GPU buffers (Qwen, c=4096)</text>
+  <text x="92" y="402" fill="#e2e8f0" font-size="14">CUDA model buffer        4,168.09 MiB</text>
+  <text x="92" y="426" fill="#e2e8f0" font-size="14">KV cache (f16)             224.00 MiB</text>
+  <text x="92" y="450" fill="#e2e8f0" font-size="14">CUDA compute buffer        136.01 MiB</text>
+  <text x="92" y="474" fill="#cbd5e1" font-size="14">Host mapped / compute / output  ≈332 MiB (RAM)</text>
+  <text x="92" y="502" fill="#94a3b8" font-size="12">Not equal to nvidia-smi used: desktop and other apps are included. Use /v1/system &amp; logs for attribution.</text>
+  <rect x="560" y="342" width="470" height="184" rx="12" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="582" y="372" fill="#fcd34d" font-size="16" font-weight="700">Proof of real GPU path (final verification)</text>
+  <text x="582" y="402" fill="#e2e8f0" font-size="14">health.backend = llama_cpp · process_alive = true</text>
+  <text x="582" y="426" fill="#e2e8f0" font-size="14">llama-server.exe PID 29480 · -ngl all · --flash-attn on</text>
+  <text x="582" y="450" fill="#e2e8f0" font-size="14">log: “offloaded 29/29 layers to GPU”, CUDA/CUDA0</text>
+  <text x="582" y="474" fill="#e2e8f0" font-size="14">chat: HTTP 200, “Ready”, request completed</text>
+  <text x="582" y="502" fill="#94a3b8" font-size="12">Source: 1.0.0 installation verification evidence</text>
+  <!-- V1 real-world C2 -->
+  <rect x="70" y="538" width="960" height="30" rx="6" fill="#172554"/>
+  <text x="86" y="558" fill="#bfdbfe" font-size="13">V1 controlled long-text (c=4096, cache off): 818/1,757/3,144 tokens — device used ≈7,363–7,379 MiB, free ≈772–788 MiB (background load present); TTFT 0.49/0.88/1.51 s; low_vram correctly rejected 3,144 tokens.</text>
+</svg>
